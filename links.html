@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  Link-Seite für die Social-Profile (ins Repo nope977/cozycatcafe-legal legen, neben das Impressum).
+  Aufruf je Profil mit eigenem Kürzel, z. B.
+    https://nope977.github.io/cozycatcafe-legal/links.html?s=tiktok
+  Der Google-Play-Knopf trägt dann utm_source=tiktok usw. → Installationen bleiben je Kanal messbar,
+  und Impressum + Datenschutz sind mit einem Tipp erreichbar (§ 5 DDG).
+  Pfade unten anpassen, falls das Impressum anders heißt.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Cat Café · WolveWare</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #f5ebd8; --card: #fffaf1; --fg: #2e3b2c; --muted: #6d6252; --accent: #3f7a4a; --accent-ink: #ffffff; --line: #e3d6bf; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161b15; --card: #1f261e; --fg: #e8eee5; --muted: #a8b2a4; --accent: #7fbf87; --accent-ink: #10190f; --line: #333d32; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; display: grid; place-items: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 420px; display: grid; gap: 14px; text-align: center; }
+  h1 { margin: 0; font-size: 28px; }
+  p { margin: 0; color: var(--muted); }
+  a.btn { display: block; padding: 14px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+  a.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-size: 18px; }
+  a.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  small { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cozy Cat Café</h1>
+  <p id="claim">Gemütliches Match-3 mit eigenem Katzen-Café · von WolveWare</p>
+  <a class="btn primary" id="play" href="https://play.google.com/store/apps/details?id=com.wolveware.cozycatcafe">Bei Google Play laden</a>
+  <a class="btn" id="imp" href="impressum.html">Impressum</a>
+  <a class="btn" id="priv" href="./">Datenschutzerklärung</a>
+  <small>Kostenlos spielbar · enthält Werbung und optionale In-App-Käufe</small>
+</main>
+<script>
+  (function () {
+    var allowed = { tiktok: 'social', instagram: 'social', youtube: 'shorts', pinterest: 'social', facebook: 'social', reddit: 'community', discord: 'community', press: 'email', creator: 'video' };
+    var s = (new URLSearchParams(location.search).get('s') || '').toLowerCase();
+    var src = allowed[s] ? s : 'linkinbio';
+    var med = allowed[s] || 'social';
+    var ref = 'utm_source=' + src + '&utm_medium=' + med + '&utm_campaign=' + (allowed[s] ? 'organic_launch' : 'profile');
+    document.getElementById('play').href = 'https://play.google.com/store/apps/details?id=com.wolveware.cozycatcafe&referrer=' + encodeURIComponent(ref);
+    if (!/^de/i.test(navigator.language || '')) {
+      document.documentElement.lang = 'en';
+      document.getElementById('claim').textContent = 'Cozy match-3 where you build your own cat café · by WolveWare';
+      document.getElementById('play').textContent = 'Get it on Google Play';
+      document.getElementById('imp').textContent = 'Legal notice (Impressum)';
+      document.getElementById('priv').textContent = 'Privacy policy';
+      document.querySelector('small').textContent = 'Free to play · contains ads and optional in-app purchases';
+    }
+  })();
+</script>
+</body>
+</html>
